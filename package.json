@@ -1,0 +1,15 @@
+{
+  "name": "compress-png",
+  "version": "1.0.0",
+  "description": "PNG compression tool using sharp.js",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "keywords": ["png", "compression", "sharp"],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "sharp": "^0.33.5"
+  }
+}
