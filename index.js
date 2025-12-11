@@ -53,21 +53,21 @@ async function processFiles() {
           const reduction = ((1 - outputSize / inputSize) * 100).toFixed(2);
 
           console.log(`✓ ${file}`);
-          console.log(`  原始大小: ${(inputSize / 1024).toFixed(2)} KB`);
-          console.log(`  壓縮後: ${(outputSize / 1024).toFixed(2)} KB`);
-          console.log(`  減少: ${reduction}%\n`);
+          console.log(`  Original size: ${(inputSize / 1024).toFixed(2)} KB`);
+          console.log(`  Compressed: ${(outputSize / 1024).toFixed(2)} KB`);
+          console.log(`  Reduced: ${reduction}%\n`);
         } catch (error) {
-          console.error(`✗ 處理 ${file} 時發生錯誤:`, error.message);
+          console.error(`✗ Error processing ${file}:`, error.message);
         }
       } else {
         fs.copyFileSync(inputPath, outputPath);
-        console.log(`✓ ${file} (直接複製)\n`);
+        console.log(`✓ ${file} (copied)\n`);
       }
     }
 
-    console.log('所有檔案處理完成！');
+    console.log('All files processed!');
   } catch (error) {
-    console.error('發生錯誤:', error.message);
+    console.error('Error occurred:', error.message);
   }
 }
 
