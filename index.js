@@ -12,20 +12,20 @@ async function processFiles() {
     }
 
     if (!fs.existsSync(inputDir)) {
-      console.log('input 資料夾不存在，正在創建...');
+      console.log('input folder does not exist, creating...');
       fs.mkdirSync(inputDir, { recursive: true });
-      console.log('請將要處理的檔案放入 input 資料夾');
+      console.log('Please place files to process in the input folder');
       return;
     }
 
     const files = fs.readdirSync(inputDir);
 
     if (files.length === 0) {
-      console.log('input 資料夾是空的，沒有檔案需要處理');
+      console.log('input folder is empty, no files to process');
       return;
     }
 
-    console.log(`找到 ${files.length} 個檔案，開始處理...\n`);
+    console.log(`Found ${files.length} file(s), processing...\n`);
 
     for (const file of files) {
       const inputPath = path.join(inputDir, file);
